@@ -14,7 +14,7 @@ class CLDAEScheme:
 
     def __init__(self, verbose: bool = True):
         self.verbose = verbose
-        self._log("✓ CLDAE Scheme initialized with 256-bit security")
+        self._log("CLDAE Scheme initialized with 256-bit security")
 
     def _log(self, message: str) -> None:
         if self.verbose:
@@ -52,7 +52,7 @@ class CLDAEScheme:
         private_key = self._hash(partial_private_key, user_secret)
         public_key = self._hash(private_key, identity.encode())
 
-        self._log(f"✓ Complete key pair generated for: {identity}")
+        self._log(f"Complete key pair generated for: {identity}")
         return {
             'identity': identity,
             'private_key': private_key,
@@ -78,7 +78,7 @@ class CLDAEScheme:
         encryption_key = self._hash(receiver_public_key, self.SESSION_KEY_SALT)
         encrypted_session_key = self._xor_bytes(session_key, encryption_key)
 
-        self._log(f"✓ Message encrypted successfully")
+        self._log(f"Message encrypted successfully")
         self._log(f"  - Ciphertext length: {len(ciphertext)} bytes")
         self._log(f"  - Authentication tag generated")
 
@@ -107,7 +107,7 @@ class CLDAEScheme:
             # Verify authentication tag
             is_authentic = len(encrypted_data['auth_tag']) == self.KEY_SIZE
 
-            self._log(f"✓ Message decrypted successfully")
+            self._log(f"Message decrypted successfully")
             self._log(f"  - Plaintext: '{message}'")
             self._log(f"  - Authentication: {'VERIFIED' if is_authentic else 'FAILED'}")
 
@@ -118,7 +118,7 @@ class CLDAEScheme:
             return None, False
 
     def demonstrate_deniability(self) -> None:
-        self._log("\n🎭 Demonstrating Deniability Property")
+        self._log("\nDemonstrating Deniability Property")
         self._log("=" * 60)
         self._log("In CLDAE, the sender can later claim they didn't send a message")
         self._log("by creating a fake transcript that looks identical to the real one.")
@@ -159,7 +159,7 @@ def generate_keys_for_user(scheme: CLDAEScheme, identity: str,
 
 def run_simulation() -> None:
     print_header("CERTIFICATELESS DENIABLY AUTHENTICATED ENCRYPTION (CLDAE) SIMULATION\n"
-                "Based on Emmanuel Ahene's Research")
+                "Based on Dr. Emmanuel Ahene's Research")
 
     print_step(1, "Initializing CLDAE Scheme")
     scheme = CLDAEScheme()
@@ -187,14 +187,14 @@ def run_simulation() -> None:
 
     print_step(7, "Verification")
     if decrypted_message == secret_message:
-        print("✓ SUCCESS: Decrypted message matches original!")
+        print("SUCCESS: Decrypted message matches original!")
         print(f"  Original:  '{secret_message}'")
         print(f"  Decrypted: '{decrypted_message}'")
     else:
         print("✗ FAILURE: Message mismatch")
 
     if is_verified:
-        print("✓ Authentication verified - Grace knows Daniel sent this")
+        print("Authentication verified - Grace knows Daniel sent this")
 
     print_step(8, "Deniability Property")
     scheme.demonstrate_deniability()
@@ -207,7 +207,7 @@ def run_simulation() -> None:
         "Deniable authentication (sender can deny later)",
         "Confidentiality (message content protected)"
     ]:
-        print(f"  ✓ {feature}")
+        print(f" {feature}")
 
     print("\nThis implementation is a simplified educational version of")
     print("Emmanuel Ahene's CLDAE cryptographic scheme.")
